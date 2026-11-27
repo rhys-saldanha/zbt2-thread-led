@@ -1,0 +1,28 @@
+---
+name: ZBT-2 Thread LED
+version: "0.1.0"
+slug: zbt2_thread_led
+description: >-
+  Control the Home Assistant Connect ZBT-2 LED while it runs Thread, by
+  proxying the OpenThread Border Router's serial link
+url: https://github.com/rhys-saldanha/zbt2-thread-led
+stage: experimental
+arch:
+  - aarch64
+  - amd64
+init: false
+startup: services
+host_network: true
+uart: true
+services:
+  - mqtt:need
+options:
+  device: null
+  listen_port: 9999
+  node_id: zbt2_thread_led
+  log_level: info
+schema:
+  device: device(subsystem=tty)
+  listen_port: port
+  node_id: match(^[a-z0-9_]+$)
+  log_level: list(debug|info|warning)

@@ -1,0 +1,8 @@
+firmware/.build/
+firmware/.build-log.txt
+firmware/artifacts/
+proxy/tmp/
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/

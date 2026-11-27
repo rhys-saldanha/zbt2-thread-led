@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  proxy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: proxy
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pytest -q
+
+  simulation:
+    # A simulated RCP with the real LED handlers, a real OpenThread host, and the proxy between them
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ninja-build cmake socat
+      - run: firmware/sim/build.sh
+      - run: uv run pytest -q tests/test_e2e_sim.py -rs
+        working-directory: proxy
+
+  firmware:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: firmware/build.sh
+        env:
+          CONTAINER_ENGINE: docker
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware
+          path: firmware/artifacts/*.gbl
+      - if: startsWith(github.ref, 'refs/tags/v')
+        run: gh release create "$GITHUB_REF_NAME" firmware/artifacts/*.gbl --title "$GITHUB_REF_NAME" --generate-notes --prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}

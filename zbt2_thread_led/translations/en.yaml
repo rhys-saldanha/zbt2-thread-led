@@ -1,0 +1,13 @@
+---
+configuration:
+  device:
+    name: Device
+    description: The ZBT-2's serial port. Take it out of the OpenThread Border Router app's configuration.
+  listen_port:
+    name: Listen port
+    description: Local TCP port the OpenThread Border Router app connects to (its network_device option).
+  node_id:
+    name: Node ID
+    description: Used in MQTT topics and the light's unique ID.
+  log_level:
+    name: Log level
