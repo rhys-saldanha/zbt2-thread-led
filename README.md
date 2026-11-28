@@ -48,8 +48,9 @@ No change to `otbr-agent` or the OTBR add-on is needed.
    ```
 
 2. **Install the add-on.** Add this repository to the add-on store, install
-   **ZBT-2 Thread LED**, set *Device* to the ZBT-2, and start it. It needs the
-   MQTT integration (for example the Mosquitto add-on).
+   **ZBT-2 Thread LED**, set *Device* to the ZBT-2, and start it. It uses the
+   Mosquitto add-on by default; if Home Assistant's MQTT integration points at
+   another broker, set `mqtt_host` and the login options to that broker.
 3. **Point OTBR at the proxy.** In the OpenThread Border Router add-on's
    configuration, set `network_device` to `127.0.0.1:9999` and turn
    `flow_control` off (the proxy does hardware flow control on the real port).

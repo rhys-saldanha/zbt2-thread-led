@@ -14,4 +14,9 @@ firmware the light stays unavailable and Thread keeps working.
    `127.0.0.1:9999` (or your **Listen port**), turn `flow_control` off, and
    restart it.
 
+The light is published to the Mosquitto app by default. If Home Assistant's
+MQTT integration uses a different broker, set `mqtt_host` (and
+`mqtt_port`, `mqtt_username`, `mqtt_password`) to that broker. The app needs
+`zbt2_thread_led/#` and `homeassistant/light/<node_id>/config`.
+
 Stop this app and clear `network_device` to go back to a direct connection.

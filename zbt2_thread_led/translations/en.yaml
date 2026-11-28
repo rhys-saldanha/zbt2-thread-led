@@ -11,3 +11,12 @@ configuration:
     description: Used in MQTT topics and the light's unique ID.
   log_level:
     name: Log level
+  mqtt_host:
+    name: MQTT host
+    description: An external broker. Leave empty to use the Mosquitto app.
+  mqtt_port:
+    name: MQTT port
+  mqtt_username:
+    name: MQTT username
+  mqtt_password:
+    name: MQTT password

@@ -1,6 +1,6 @@
 ---
 name: ZBT-2 Thread LED
-version: "0.1.0"
+version: "0.1.1"
 slug: zbt2_thread_led
 description: >-
   Control the Home Assistant Connect ZBT-2 LED while it runs Thread, by
@@ -15,7 +15,7 @@ startup: services
 host_network: true
 uart: true
 services:
-  - mqtt:need
+  - mqtt:want
 options:
   device: null
   listen_port: 9999
@@ -26,3 +26,7 @@ schema:
   listen_port: port
   node_id: match(^[a-z0-9_]+$)
   log_level: list(debug|info|warning)
+  mqtt_host: str?
+  mqtt_port: port?
+  mqtt_username: str?
+  mqtt_password: password?
