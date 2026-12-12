@@ -82,6 +82,32 @@ Stop the add-on, clear `network_device` in the OTBR add-on and select the
 ZBT-2 again, then reinstall the stock Thread firmware from the ZBT-2's device
 page (or with universal-silabs-flasher).
 
+## Updating the ZBT-2 firmware
+
+A firmware update from Home Assistant replaces this firmware with the stock
+build. The update entity (`update.home_assistant_connect_zbt_2_*_firmware`) is
+left enabled, so updates are offered as normal. The proxy holds the ZBT-2's
+serial port, which an update also needs, so stop it first.
+
+1. Stop the **ZBT-2 Thread LED** add-on, then the **OpenThread Border Router**
+   add-on.
+2. Install the update from the ZBT-2's device page. The LED light goes
+   unavailable.
+3. To get the LED back, flash the custom build that matches the new stock
+   version:
+   - The shipped `.gbl` in `firmware/artifacts/` is built on one stock version
+     (the file name has it, for example `3.1.1.0`). If the update is a newer
+     version, rebuild on the new base first: bump `BUILDER_COMMIT` and
+     `BUILDER_IMAGE` in `firmware/builder.env` to the revision Nabu Casa used
+     for that release, run `firmware/build.sh`, and check the tests below.
+   - Flash it with the OTBR add-on still stopped:
+     `universal-silabs-flasher --device /dev/serial/by-id/<your ZBT-2> flash --firmware <file>.gbl`
+4. Start **OpenThread Border Router**, then **ZBT-2 Thread LED**. Check the log
+   for `RCP LED protocol v1`, then turn the light on.
+
+To stay on stock, skip step 3 and stop the add-on from starting (see
+"Going back to stock"). Thread works either way.
+
 ## Build and test
 
 ```sh
